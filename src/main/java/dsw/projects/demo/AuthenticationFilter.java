@@ -9,6 +9,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.MediaType;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.header.HeaderWriterFilter;
 import org.springframework.web.filter.GenericFilterBean;
 
 import java.io.IOException;
@@ -21,6 +22,11 @@ public class AuthenticationFilter extends GenericFilterBean {
             throws IOException, ServletException {
 
         if (((HttpServletRequest) request).getMethod().equalsIgnoreCase("OPTIONS")) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+        if (((HttpServletRequest) request).getRequestURI().equals("/swagger-ui/index.html")) {
             filterChain.doFilter(request, response);
             return;
         }

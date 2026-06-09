@@ -11,7 +11,9 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -36,6 +38,7 @@ import org.springframework.web.util.UriComponentsBuilder;
 public class MovieController {
 
     private final MovieRepository repository;
+    private final RabbitTemplate rabbitTemplate;
 
     @Operation(
             summary = "Get movie by ID",
@@ -75,7 +78,7 @@ public class MovieController {
             )
     })
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-//    @Cacheable("movies")
+    @Cacheable("movies")
     public ResponseEntity<Page<MovieDto>> getAll(
             @Parameter(description = "Pagination and sorting parameters (page, size, sort). Default sort: rating,desc") @ParameterObject Pageable pageable) {
         Sort sort = Sort.by(
@@ -111,6 +114,7 @@ public class MovieController {
             @Parameter(description = "Movie creation request containing the movie title", required = true)
             @RequestBody CreateMovieRequest request) {
         var movie = repository.save(new Movie(request.title()));
+        rabbitTemplate.convertAndSend("movie-app", "movie-created-queue-rk", new MovieCreatedEvent(movie.getId()));
         var dto = new MovieDto(movie.getId(), movie.getTitle(), movie.getRating());
         return ResponseEntity.created(
                         uriBuilder.path("/movies/{id}")

@@ -1,0 +1,82 @@
+{
+  "vhosts": [
+    {
+      "name": "/"
+    }
+  ],
+
+  "users": [
+    {
+      "name": "admin",
+      "password": "password",
+      "tags": "administrator"
+    }
+  ],
+
+  "permissions": [
+    {
+      "user": "admin",
+      "vhost": "/",
+      "configure": ".*",
+      "write": ".*",
+      "read": ".*"
+    }
+  ],
+
+  "exchanges": [
+    {
+      "name": "movie-app",
+      "vhost": "/",
+      "type": "direct",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "movie-rating",
+      "vhost": "/",
+      "type": "direct",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    }
+  ],
+
+  "queues": [
+    {
+      "name": "movie-created-queue",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "movie-rating-queue",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    }
+  ],
+
+  "bindings": [
+    {
+      "source": "movie-app",
+      "vhost": "/",
+      "destination": "movie-created-queue",
+      "destination_type": "queue",
+      "routing_key": "movie-created-queue-rk",
+      "arguments": {}
+    },
+    {
+      "source": "movie-rating",
+      "vhost": "/",
+      "destination": "movie-rating-queue",
+      "destination_type": "queue",
+      "routing_key": "movie-rating-queue-rk",
+      "arguments": {}
+    }
+  ]
+}
