@@ -118,9 +118,6 @@ w tabeli `movies` (`MovieRatingChangedListener`).
 src/main/java/dsw/projects/demo
 ├── MovieRankApplication.java          # start aplikacji, @EnableCaching, konwerter JSON dla AMQP
 ├── SecurityConfig.java                # bezstanowa konfiguracja Spring Security
-├── AuthenticationFilter.java          # filtr API key (obecnie niepodpięty w SecurityConfig)
-├── AuthenticationService.java
-├── ApiKeyAuthentication.java
 ├── GlobalControllerExceptionHandler.java
 ├── CreateMovieRequest.java / ErrorResponse.java
 └── movies
@@ -151,6 +148,5 @@ menedżera sekretów i wyłączyć porty debugowe JDWP.
 
 ## Uwagi
 
-- Uwierzytelnianie API key jest w tym serwisie wyłączone (`permitAll`), kod filtra pozostał
-  w repozytorium.
+- API nie wymaga uwierzytelniania (`permitAll`).
 - Cache listy filmów jest lokalny (w pamięci instancji) i czyszczony tylko przy dodaniu filmu.
