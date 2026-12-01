@@ -45,15 +45,6 @@ services:
         -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005
     depends_on:
       - movie-rank-db
-  movie-rank-frontend:
-    container_name: movie-rank-frontend
-    image: 'vidalson1337/movie-rank-frontend:latest'
-    ports:
-      - "5173:5173"
-    environment:
-      - VITE_BACKEND_URL=http://localhost:8080
-    depends_on:
-      - movie-rank-backend
   rabbitmq:
     image: rabbitmq:3.13-management
     container_name: rabbitmq
