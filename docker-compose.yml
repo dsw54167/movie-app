@@ -17,7 +17,7 @@ services:
       - 'POSTGRES_PASSWORD=secret'
   movie-app:
     container_name: movie-app
-    image: michmlyn/movie-app:3.0
+    image: michmlyn/movie-app:4.0
     ports:
       - "8081:8080"
       - "5005:5005"
@@ -30,9 +30,10 @@ services:
         -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005
     depends_on:
       - movie-app-db
+      - rabbitmq
   movie-rank:
     container_name: movie-rank
-    image: michmlyn/movie-rank:3.0
+    image: michmlyn/movie-rank:4.0
     ports:
       - "8080:8080"
       - "5006:5005"
@@ -45,6 +46,7 @@ services:
         -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005
     depends_on:
       - movie-rank-db
+      - rabbitmq
   rabbitmq:
     image: rabbitmq:3.13-management
     container_name: rabbitmq
