@@ -4,6 +4,7 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -14,6 +15,7 @@ public class MovieRatingChangedListener {
     private final MovieRepository movieRepository;
 
     @RabbitListener(queues = "movie-rating-queue")
+    @CacheEvict(cacheNames = "movies", allEntries = true)
     @Transactional
     public void receiveMessage(MovieRatingChanged event) {
         var movie = movieRepository.findById(event.movieId()).orElseThrow();
