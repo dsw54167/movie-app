@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springdoc.core.annotations.ParameterObject;
@@ -20,7 +21,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -33,7 +33,6 @@ import org.springframework.web.util.UriComponentsBuilder;
 @RestController
 @RequestMapping(path = "/movies")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "http://localhost:5173")
 @Tag(name = "Movies", description = "Movie management API for retrieving and creating movies with ratings")
 public class MovieController {
 
@@ -112,7 +111,7 @@ public class MovieController {
     public ResponseEntity<MovieDto> create(
             UriComponentsBuilder uriBuilder,
             @Parameter(description = "Movie creation request containing the movie title", required = true)
-            @RequestBody CreateMovieRequest request) {
+            @Valid @RequestBody CreateMovieRequest request) {
         var movie = repository.save(new Movie(request.title()));
         rabbitTemplate.convertAndSend("movie-app", "movie-created-queue-rk", new MovieCreatedEvent(movie.getId()));
         var dto = new MovieDto(movie.getId(), movie.getTitle(), movie.getRating());

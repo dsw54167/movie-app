@@ -15,9 +15,9 @@ services:
       - 'POSTGRES_USER=myuser'
       - 'POSTGRES_DB=mydatabase'
       - 'POSTGRES_PASSWORD=secret'
-  movie-app-backend:
-    container_name: movie-app-backend
-    build: .
+  movie-app:
+    container_name: movie-app
+    image: michmlyn/movie-app:3.0
     ports:
       - "8081:8080"
       - "5005:5005"
@@ -30,9 +30,9 @@ services:
         -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005
     depends_on:
       - movie-app-db
-  movie-rank-backend:
-    container_name: movie-rank-backend
-    image: michmlyn/movie-rank-backend:2.0
+  movie-rank:
+    container_name: movie-rank
+    image: michmlyn/movie-rank:3.0
     ports:
       - "8080:8080"
       - "5006:5005"
@@ -45,15 +45,6 @@ services:
         -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005
     depends_on:
       - movie-rank-db
-  movie-rank-frontend:
-    container_name: movie-rank-frontend
-    image: 'vidalson1337/movie-rank-frontend:latest'
-    ports:
-      - "5173:5173"
-    environment:
-      - VITE_BACKEND_URL=http://localhost:8080
-    depends_on:
-      - movie-rank-backend
   rabbitmq:
     image: rabbitmq:3.13-management
     container_name: rabbitmq
